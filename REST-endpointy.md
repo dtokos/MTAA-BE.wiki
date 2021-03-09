@@ -82,6 +82,7 @@ Nájde a vráti všetky dostupné príspevky v predmete.
             "id": 2,
             "user_id": 17,
             "course_id": 1,
+            "category_id": 1,
             "title": "Podklady k zadaniu",
             "content": "Lorem ipsum dolor sit amet...",
             "created_at": "2021-04-16 23:56:04",
@@ -91,6 +92,7 @@ Nájde a vráti všetky dostupné príspevky v predmete.
             "id": 5,
             "user_id": 12,
             "course_id": 1,
+            "category_id": 2,
             "title": "Dvojica na zadanie",
             "content": "Nam semper elit at felis rhoncu...",
             "created_at": "2021-04-15 19:24:01",
@@ -111,6 +113,22 @@ Nájde a vráti všetky dostupné príspevky v predmete.
             "email": "bar.foo@example.com",
             "created_at": "2021-03-22 03:27:56",
             "updated_at": "2021-03-27 12:12:27"
+        }
+    },
+    "categories": {
+        "1": {
+            "id": 1,
+            "title": "Zápočet",
+            "color": "system_green",
+            "created_at": "2021-03-22 03:27:56",
+            "updated_at": "2021-03-27 12:12:27"
+        },
+        "2": {
+            "id": 2,
+            "title": "Skúška",
+            "color": "system_orange",
+            "created_at": "2021-04-16 23:56:04",
+            "updated_at": "2021-04-17 20:50:14"
         }
     }
 }
@@ -133,6 +151,7 @@ Vytvorí príspevok s dátami z requestu a vráti ho.
 
 ```json
 {
+    "category_id": 1,
     "title": "Pomooooooc",
     "content": "Lorem ipsum sit dolor amet..."
 }
@@ -148,6 +167,7 @@ Vytvorí príspevok s dátami z requestu a vráti ho.
             "id": 18,
             "user_id": 2,
             "course_id": 5,
+            "category_id": 1,
             "title": "Pomooooooc",
             "content": "Lorem ipsum sit dolor amet...",
             "created_at": "2021-04-16 23:56:04",
@@ -161,6 +181,15 @@ Vytvorí príspevok s dátami z requestu a vráti ho.
             "email": "foo.bar@example.com",
             "created_at": "2021-04-16 23:56:04",
             "updated_at": "2021-04-17 20:50:14"
+        }
+    },
+    "categories": {
+        "1": {
+            "id": 1,
+            "title": "Zápočet",
+            "color": "system_green",
+            "created_at": "2021-03-22 03:27:56",
+            "updated_at": "2021-03-27 12:12:27"
         }
     }
 }
@@ -183,6 +212,7 @@ Upraví existujúci príspevok s dátami z requestu a vráti ho. Používateľ m
 
 ```json
 {
+    "category_id": 2,
     "title": "Super",
     "content": "Proin laoreet, velit vehicula posuere ultricies..."
 }
@@ -198,6 +228,7 @@ Upraví existujúci príspevok s dátami z requestu a vráti ho. Používateľ m
             "id": 18,
             "user_id": 2,
             "course_id": 5,
+            "category_id": 2,
             "title": "Super",
             "content": "Proin laoreet, velit vehicula posuere ultricies...",
             "created_at": "2021-04-16 23:56:04",
@@ -209,6 +240,15 @@ Upraví existujúci príspevok s dátami z requestu a vráti ho. Používateľ m
             "id": 2,
             "name": "Foo Bar",
             "email": "foo.bar@example.com",
+            "created_at": "2021-04-16 23:56:04",
+            "updated_at": "2021-04-17 20:50:14"
+        }
+    },
+    "categories": {
+        "2": {
+            "id": 2,
+            "title": "Skúška",
+            "color": "system_orange",
             "created_at": "2021-04-16 23:56:04",
             "updated_at": "2021-04-17 20:50:14"
         }
@@ -245,6 +285,7 @@ Zmaže existujúci príspevok a vráti ho. Používateľ môže mazať iba vlast
             "id": 18,
             "user_id": 2,
             "course_id": 5,
+            "category_id": 2,
             "title": "Super",
             "content": "Proin laoreet, velit vehicula posuere ultricies...",
             "created_at": "2021-04-16 23:56:04",
@@ -256,6 +297,15 @@ Zmaže existujúci príspevok a vráti ho. Používateľ môže mazať iba vlast
             "id": 2,
             "name": "Foo Bar",
             "email": "foo.bar@example.com",
+            "created_at": "2021-04-16 23:56:04",
+            "updated_at": "2021-04-17 20:50:14"
+        }
+    },
+    "categories": {
+        "2": {
+            "id": 2,
+            "title": "Skúška",
+            "color": "system_orange",
             "created_at": "2021-04-16 23:56:04",
             "updated_at": "2021-04-17 20:50:14"
         }
