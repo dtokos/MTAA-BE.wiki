@@ -525,7 +525,7 @@ Upraví dáta používeľa s dátami z requestu a vráti ho.
 _V tejto časti sú podporované pre prihlasovanie a odhlasovanie používateľa._
 
 ### Prihlásenie používateľa
-Pošle dáta o používateľovi a vráti autorizačný token.
+Nájde používateľa podľa dát z requestu, vráti ho a aj autentifikačný token.
 
 `POST` `/api/auth/login`  
 
@@ -564,7 +564,7 @@ Pošle dáta o používateľovi a vráti autorizačný token.
 
 
 ### Odhlásenie používateľa
-Pošle dáta o používateľovi a vráti autorizačný token.
+Odhlási používateľa na základe jeho autentifikačného tokenu.
 
 `POST` `/api/auth/logout`  
 
