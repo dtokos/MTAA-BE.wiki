@@ -27,22 +27,22 @@ Nájde a vráti všetky dostupné predmety.
 
 ```json
 {
-    "courses": [
-        {
+    "courses": {
+        "2": {
             "id": 2,
             "title": "MTAA",
             "color": "system_blue",
             "created_at": "2021-04-16 23:56:04",
             "updated_at": "2021-04-17 20:50:14"
         },
-        {
+        "5": {
             "id": 5,
             "title": "PIS",
             "color": "system_green",
             "created_at": "2021-04-15 19:24:01",
             "updated_at": "2021-04-16 14:10:45"
         }
-    ]
+    }
 }
 ```
 
@@ -69,11 +69,7 @@ Nájde a vráti všetky dostupné príspevky v predmete.
 `GET /api/courses/1/posts`
 
 ```json
-{
-    "name": "NewUsername",
-    "email": "Email@Email.com",
-    "password": "123456"
-}
+{}
 ```
 
 #### Vzorová odpoveď
@@ -121,24 +117,22 @@ Nájde a vráti všetky dostupné príspevky v predmete.
 ```
 
 ### Pridať príspevok
-Vytvorí príspevok s dátami z requestu a vráti novo vyvtorený príspevok.
+Vytvorí príspevok s dátami z requestu a vráti ho.
 
 `POST` `/api/courses/{courseId}/posts`
 
 **Autentifikácia** : ÁNO  
-**Autorizácia** : ÁNO  
+**Autorizácia** : NIE  
 
 #### Úspešná odpoveď
 
 **Kód** : `200 OK`
 
 #### Vzorová požiadavka
-`POST /api/courses/1/posts`
+`POST /api/courses/5/posts`
 
 ```json
 {
-    "user_id": 2,
-    "course_id": 5,
     "title": "Pomooooooc",
     "content": "Lorem ipsum sit dolor amet..."
 }
@@ -173,7 +167,7 @@ Vytvorí príspevok s dátami z requestu a vráti novo vyvtorený príspevok.
 ```
 
 ### Upraviť príspevok
-Upraví existujúci príspevok s dátami z requestu a vráti novo upravený príspevok. Používateľ môže upravovať iba vlastné príspevky.
+Upraví existujúci príspevok s dátami z requestu a vráti ho. Používateľ môže upravovať iba vlastné príspevky.
 
 `PUT` `/api/courses/{courseId}/posts/{postId}`
 
@@ -185,7 +179,7 @@ Upraví existujúci príspevok s dátami z requestu a vráti novo upravený prí
 **Kód** : `200 OK`
 
 #### Vzorová požiadavka
-`POST /api/courses/1/posts/18`
+`POST /api/courses/5/posts/18`
 
 ```json
 {
@@ -223,7 +217,7 @@ Upraví existujúci príspevok s dátami z requestu a vráti novo upravený prí
 ```
 
 ### Zmazať príspevok
-Zmaže existujúci príspevok a vráti zmazaný príspevok. Používateľ môže mazať iba vlastné príspevky.
+Zmaže existujúci príspevok a vráti ho. Používateľ môže mazať iba vlastné príspevky.
 
 `DELETE` `/api/courses/{courseId}/posts/{postId}`
 
@@ -235,7 +229,7 @@ Zmaže existujúci príspevok a vráti zmazaný príspevok. Používateľ môže
 **Kód** : `200 OK`
 
 #### Vzorová požiadavka
-`DELETE /api/courses/1/posts/18`
+`DELETE /api/courses/5/posts/18`
 
 ```json
 {}
@@ -273,11 +267,221 @@ Zmaže existujúci príspevok a vráti zmazaný príspevok. Používateľ môže
 
 
 
+## Comments
+_V tejto časti sú podporované operácie na prácu s komentármi._
+
+### Získať komentáre
+Nájde a vráti všetky dostupné komentáre k príspevku.
+
+`GET` `/api/courses/{courseId}/posts/{postId}/comments`
+
+**Autentifikácia** : ÁNO  
+**Autorizácia** : NIE  
+
+#### Úspešná odpoveď
+
+**Kód** : `200 OK`
+
+#### Vzorová požiadavka
+`GET` `/api/courses/5/posts/7/comments`
+
+```json
+{}
+```
+
+#### Vzorová odpoveď
+`200 OK`
+
+```json
+{
+    "comments": {
+        "2": {
+            "id": 2,
+            "user_id": 5,
+            "post_id": 7,
+            "content": "Lorem ipsum sit dolor amet...",
+            "created_at": "2021-04-16 23:56:04",
+            "updated_at": "2021-04-17 20:50:14"
+        },
+        "5": {
+            "id": 5,
+            "user_id": 12,
+            "post_id": 7,
+            "content": "Proin laoreet, velit vehicula posuere ultricies...",
+            "created_at": "2021-04-15 19:24:01",
+            "updated_at": "2021-04-16 14:10:45"
+        }
+    },
+    "users": {
+        "5": {
+            "id": 5,
+            "name": "Foo Bar",
+            "email": "foo.bar@example.com",
+            "created_at": "2021-04-16 23:56:04",
+            "updated_at": "2021-04-17 20:50:14"
+        },
+        "12": {
+            "id": 12,
+            "name": "Bar Foo",
+            "email": "bar.foo@example.com",
+            "created_at": "2021-03-22 03:27:56",
+            "updated_at": "2021-03-27 12:12:27"
+        }
+    }
+}
+```
+
+### Pridať komentár
+Vytvorí komentár s dátami z requestu a vráti ho.
+
+`POST` `/api/courses/{courseId}/posts/{postId}/comments`
+
+**Autentifikácia** : ÁNO  
+**Autorizácia** : NIE  
+
+#### Úspešná odpoveď
+
+**Kód** : `200 OK`
+
+#### Vzorová požiadavka
+`POST` `/api/courses/1/posts/5/comments`
+
+```json
+{
+    "content": "Lorem ipsum sit dolor amet..."
+}
+```
+
+#### Vzorová odpoveď
+`200 OK`
+
+```json
+{
+    "comments": {
+        "22": {
+            "id": 22,
+            "user_id": 2,
+            "post_id": 5,
+            "content": "Lorem ipsum sit dolor amet...",
+            "created_at": "2021-04-16 23:56:04",
+            "updated_at": "2021-04-17 20:50:14"
+        }
+    },
+    "users": {
+        "2": {
+            "id": 2,
+            "name": "Foo Bar",
+            "email": "foo.bar@example.com",
+            "created_at": "2021-04-16 23:56:04",
+            "updated_at": "2021-04-17 20:50:14"
+        }
+    }
+}
+```
+
+### Upraviť komentár
+Upraví existujúci komentár s dátami z requestu a vráti ho. Používateľ môže upravovať iba vlastné komentáre.
+
+`PUT` `/api/courses/{courseId}/posts/{postId}/comments/{commentId}`
+
+**Autentifikácia** : ÁNO  
+**Autorizácia** : ÁNO  
+
+#### Úspešná odpoveď
+
+**Kód** : `200 OK`
+
+#### Vzorová požiadavka
+`PUT` `/api/courses/5/posts/18/comments/22`
+
+```json
+{
+    "content": "Proin laoreet, velit vehicula posuere ultricies..."
+}
+```
+
+#### Vzorová odpoveď
+`200 OK`
+
+```json
+{
+    "comments": {
+        "22": {
+            "id": 22,
+            "user_id": 2,
+            "post_id": 5,
+            "content": "Proin laoreet, velit vehicula posuere ultricies...",
+            "created_at": "2021-04-16 23:56:04",
+            "updated_at": "2021-04-22 20:50:14"
+        }
+    },
+    "users": {
+        "2": {
+            "id": 2,
+            "name": "Foo Bar",
+            "email": "foo.bar@example.com",
+            "created_at": "2021-04-16 23:56:04",
+            "updated_at": "2021-04-17 20:50:14"
+        }
+    }
+}
+```
+
+### Zmazať komentár
+Zmaže existujúci komentár a vráti ho. Používateľ môže mazať iba vlastné komentáre.
+
+`DELETE` `/api/courses/{courseId}/posts/{postId}/comments/{commentId}`
+
+**Autentifikácia** : ÁNO  
+**Autorizácia** : ÁNO  
+
+#### Úspešná odpoveď
+
+**Kód** : `200 OK`
+
+#### Vzorová požiadavka
+`DELETE /api/courses/5/posts/18/comments/22`
+
+```json
+{}
+```
+
+#### Vzorová odpoveď
+`200 OK`
+
+```json
+{
+    "comments": {
+        "22": {
+            "id": 22,
+            "user_id": 2,
+            "post_id": 5,
+            "content": "Proin laoreet, velit vehicula posuere ultricies...",
+            "created_at": "2021-04-16 23:56:04",
+            "updated_at": "2021-04-22 20:50:14"
+        }
+    },
+    "users": {
+        "2": {
+            "id": 2,
+            "name": "Foo Bar",
+            "email": "foo.bar@example.com",
+            "created_at": "2021-04-16 23:56:04",
+            "updated_at": "2021-04-17 20:50:14"
+        }
+    }
+}
+```
+
+
+
+
+
 ## Users
 _V tejto časti sú podporované operácie na prácu s používateľom._
 
 ### Upraviť používateľa
-Upraví dáta používeľa s dátami z requestu a vráti novo upraveného používateľa.
+Upraví dáta používeľa s dátami z requestu a vráti ho.
 
 `PUT` `/api/users/{userId}`  
 
@@ -293,8 +497,8 @@ Upraví dáta používeľa s dátami z requestu a vráti novo upraveného použ�
 
 ```json
 {
-    "name": "NewUsername",
-    "email": "Email@Email.com",
+    "name": "Foo Bar",
+    "email": "foo.bar@example.com",
     "password": "123456"
 }
 ```
@@ -305,12 +509,17 @@ Upraví dáta používeľa s dátami z requestu a vráti novo upraveného použ�
 ```json
 {
     "id": 456,
-    "email": "Email@Email.com",
+    "name": "Foo Bar",
+    "email": "foo.bar@example.com",
     "password": "123456",
     "created_at": "2021-04-16 23:56:04",
     "updated_at": "2021-04-17 20:50:14"
 }
 ```
+
+
+
+
 
 ## Autentifikácia
 _V tejto časti sú podporované pre prihlasovanie a odhlasovanie používateľa._
@@ -332,8 +541,7 @@ Pošle dáta o používateľovi a vráti autorizačný token.
 
 ```json
 {
-    "name": "johnycash",
-    "email": "user@example.com",
+    "email": "foo.bar@example.com",
     "password": "password"
 }
 ```
@@ -343,12 +551,14 @@ Pošle dáta o používateľovi a vráti autorizačný token.
 
 ```json
 {
-    "id": "46512681831382",
-    "name": "johnycash",
-    "email": "user@example.com",
+    "user": {
+        "id": 456,
+        "name": "Foo Bar",
+        "email": "foo.bar@example.com",
+        "created_at": "2021-04-16 23:56:04",
+        "updated_at": "2021-04-17 20:50:14"
+    },
     "token": "38568012f4d1e8ee1841d283a47aa3ba78e124ea58354b5fc60f4dab8a63347d05cf5552484dafda3bfa4c5db84e580b1cb37bcf8e65b39f7f8549a443e6f78a2c7be3f31b3d845e24776c835e498e8e883bb40c46bd15af4f40ca94e823acedcdd4e9659e74b34a07a85c4586cd2ed914b6dce015874783ef768fda78183a4208930954a377f66eb56c8b92cexampl4s437a19317ca6ce7f3233d5a01aca35dbad93468b833f2cf71010809006a937670adce711ca8be46638e8",
-    "created_at": "2021-04-16 23:56:04",
-    "updated_at": "2021-04-17 20:50:14"
 }
 ```
 
@@ -356,7 +566,7 @@ Pošle dáta o používateľovi a vráti autorizačný token.
 ### Odhlásenie používateľa
 Pošle dáta o používateľovi a vráti autorizačný token.
 
-`POST` `/api/auth/login`  
+`POST` `/api/auth/logout`  
 
 **Autentifikácia** : ÁNO  
 **Autorizácia** : ÁNO 
@@ -368,31 +578,13 @@ Pošle dáta o používateľovi a vráti autorizačný token.
 #### Vzorová požiadavka
 `POST /api/auth/logout`
 
-```
-POST <webservice>/Logout HTTP/1.1
-Host: client.mydomain.com
-Accept: application/xml
-Authtoken: QSDK 38568012f4d1e8ee1841d283a47aa3ba78e124ea58354b5fc6
-0f4dab8a63347d05cf5552484dafda3bfa4c5db84e580b1cb37bcf8e65b39f7f
-8549a443e6f78a2c7be3f31b3d845e24776c835e498e8e883bb40c46bd15af4f
-40ca94e823acedcdd4e9659e74b34a07a85c4586cd2ed914b6dce015874783ef7
-68fda78183a4208930954a377f66eb56c8b92cexampl4s437a19317ca6ce7f323
-3d5a01aca35dbad93468b833f2cf71010809006a937670adce711ca8be46638e8
+```json
+{}
 ```
 
 #### Vzorová odpoveď
-`200 OK`
+`204 No Content`
 
 ```json
-{
-    "message": "Používateľ bol odhlásený"
-}
-```
 
-`401 Unauthorized`
-
-```json
-{
-    "message": "Bol poskytnutý nesprávny autorizačný token"
-}
 ```
