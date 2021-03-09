@@ -311,3 +311,88 @@ Upraví dáta používeľa s dátami z requestu a vráti novo upraveného použ�
     "updated_at": "2021-04-17 20:50:14"
 }
 ```
+
+## Autentifikácia
+_V tejto časti sú podporované pre prihlasovanie a odhlasovanie používateľa._
+
+### Prihlásenie používateľa
+Pošle dáta o používateľovi a vráti autorizačný token.
+
+`POST` `/api/auth/login`  
+
+**Autentifikácia** : ÁNO  
+**Autorizácia** : ÁNO 
+
+#### Úspešná odpoveď
+
+**Kód** : `200 OK`
+
+#### Vzorová požiadavka
+`POST /api/auth/login`
+
+```json
+{
+    "name": "johnycash",
+    "email": "user@example.com",
+    "password": "password"
+}
+```
+
+#### Vzorová odpoveď
+`200 OK`
+
+```json
+{
+    "id": "46512681831382",
+    "name": "johnycash",
+    "email": "user@example.com",
+    "token": "38568012f4d1e8ee1841d283a47aa3ba78e124ea58354b5fc60f4dab8a63347d05cf5552484dafda3bfa4c5db84e580b1cb37bcf8e65b39f7f8549a443e6f78a2c7be3f31b3d845e24776c835e498e8e883bb40c46bd15af4f40ca94e823acedcdd4e9659e74b34a07a85c4586cd2ed914b6dce015874783ef768fda78183a4208930954a377f66eb56c8b92cexampl4s437a19317ca6ce7f3233d5a01aca35dbad93468b833f2cf71010809006a937670adce711ca8be46638e8",
+    "created_at": "2021-04-16 23:56:04",
+    "updated_at": "2021-04-17 20:50:14"
+}
+```
+
+
+### Odhlásenie používateľa
+Pošle dáta o používateľovi a vráti autorizačný token.
+
+`POST` `/api/auth/login`  
+
+**Autentifikácia** : ÁNO  
+**Autorizácia** : ÁNO 
+
+#### Úspešná odpoveď
+
+**Kód** : `200 OK`
+
+#### Vzorová požiadavka
+`POST /api/auth/logout`
+
+```
+POST <webservice>/Logout HTTP/1.1
+Host: client.mydomain.com
+Accept: application/xml
+Authtoken: QSDK 38568012f4d1e8ee1841d283a47aa3ba78e124ea58354b5fc6
+0f4dab8a63347d05cf5552484dafda3bfa4c5db84e580b1cb37bcf8e65b39f7f
+8549a443e6f78a2c7be3f31b3d845e24776c835e498e8e883bb40c46bd15af4f
+40ca94e823acedcdd4e9659e74b34a07a85c4586cd2ed914b6dce015874783ef7
+68fda78183a4208930954a377f66eb56c8b92cexampl4s437a19317ca6ce7f323
+3d5a01aca35dbad93468b833f2cf71010809006a937670adce711ca8be46638e8
+```
+
+#### Vzorová odpoveď
+`200 OK`
+
+```json
+{
+    "message": "Používateľ bol odhlásený"
+}
+```
+
+`401 Unauthorized`
+
+```json
+{
+    "message": "Bol poskytnutý nesprávny autorizačný token"
+}
+```
